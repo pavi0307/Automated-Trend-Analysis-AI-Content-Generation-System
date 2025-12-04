@@ -1,89 +1,69 @@
+# Automated Trending Video Idea Generator (Make.com)
 
-# Instagram Content Generator
+## Overview
+This workflow automates the process of discovering trending topics, generating structured content ideas using Google Gemini AI, storing the results in Google Sheets, and optionally sending a formatted email with the generated insights. It is built using Make.com modules integrated through RSS, AI processing, JSON parsing, Google Sheets, and Gmail.
 
-A small but practical AI-powered tool that generates Instagram-ready post captions and hashtags based on a user-provided topic.
+## Features
+1. Fetches live trending topics from Google Trends RSS feed.
+2. Generates structured video-idea content using Google Gemini AI.
+3. Produces model-compliant JSON containing:
+   - Video title
+   - 10-second hook
+   - Video angle
+   - SEO keywords
+4. Parses AI-generated JSON into structured fields.
+5. Stores the generated output into a Google Sheet.
+6. Sends an email containing the formatted content summary.
 
-## 1. Project Overview
+## Architecture
 
-The **Instagram Content Generator** takes a short text input (for example: a product, niche, theme, or idea) and returns:
+### Step 1: RSS Trigger
+Module: RSS - Watch New Article  
+Purpose: Retrieves trending topics from Google Trends India RSS feed.  
+URL: https://trends.google.com/trending/rss?geo=IN
 
-- A concise Instagram-ready caption with a modern, engaging tone.
-- A list of relevant and trending hashtags.
+### Step 2: Google Gemini AI – Create Completion
+Module: Gemini AI - Create a Completion  
+Purpose: Generates a structured JSON response containing YouTube-friendly content ideas.
 
-The goal is to automate repetitive content-writing tasks for Instagram, making it easier and faster to create social media posts for brands, creators, and small businesses.
+### Step 3: JSON Parsing
+Module: Parse JSON  
+Purpose: Converts AI model output into Make.com mappable fields.
 
-## 2. Key Features
+### Step 4: Google Sheets – Add Row
+Module: Google Sheets - Add Row  
+Purpose: Saves generated content into a spreadsheet.
 
-- Accepts a simple text topic as input.
-- Generates:
-  - A well-structured Instagram caption.
-  - A set of 15–20 relevant hashtags.
-- Uses OpenRouter as the LLM gateway.
-- Built with a visual flow tool, making logic easy to understand and extend.
-- Adaptable for other social media platforms.
+### Step 5: Gmail – Send Email
+Module: Gmail - Send an Email  
+Purpose: Sends a formatted email summarizing the generated idea.
 
-## 3. Architecture
+## Setup Instructions
 
-1. **User Input** – User provides a topic.
-2. **Prompt Template** – Topic inserted into a structured content-generation prompt.
-3. **OpenRouter LLM Call** – Model generates caption and hashtags.
-4. **Output Formatting** – Returned to the user.
-5. **Optional Integrations** – Scheduling tools, databases, automation workflows.
+### Prerequisites
+- Make.com account
+- Google account with Sheets and Gmail API permissions
+- Gemini AI API connection
+- Access to the Google Sheet
 
-## 4. Tech Stack
+### Setup Steps
+1. Import the Scenario Blueprint in Make.com.
+2. Configure Google and Gemini connections.
+3. Verify mappings.
+4. Enable and run the scenario.
 
-- **LLM Gateway:** OpenRouter  
-- **Models:** e.g., `google/gemini-2.0-flash-lite-preview-02-05`, `mistral-small-latest`
-- **Orchestration/UI:** Visual flow builder such as Langflow
+## Usage
+The workflow automatically:
+1. Detects new trending topics through the RSS feed.
+2. Generates structured content using Gemini AI.
+3. Parses the response into fields.
+4. Stores them in Google Sheets.
+5. Sends the summary via Gmail.
 
-## 5. Prerequisites
+## Error Handling
+- Invalid JSON from AI will cause parsing errors.
+- Ensure Google Sheet access permissions.
+- RSS failures may occur if feed structure changes.
 
-- OpenRouter account and token  
-- Visual AI flow builder environment  
-- Basic understanding of node connections  
-
-## 6. Flow Design
-
-1. **Input Node** – Captures user topic.  
-2. **Prompt Template Node** – Inserts `{user_input}` into caption/hashtag prompt.  
-3. **OpenRouter Node** – Calls selected model.  
-4. **Output Node** – Displays the generated caption and hashtags.
-
-## 7. Configuration Steps
-
-- Set OpenRouter API key  
-- Select provider and model  
-- Map variables inside the prompt  
-- Run and test with different topics  
-
-## 8. Usage Example
-
-Input:
-```
-Healthy breakfast ideas for busy software engineers
-```
-
-Output:
-- Caption with structured lines  
-- 15–20 hashtags related to fitness, health, breakfast, productivity  
-
-## 9. Customization
-
-- Change tone/style  
-- Add additional platforms  
-- Add multi-language support  
-- Include Reels scripts or carousel copy  
-- Add automation integrations  
-
-## 10. Limitations
-
-- Output quality depends on model  
-- Hashtags are inferred, not guaranteed trending  
-- Free-tier models may have rate limits  
-
-## 11. Future Improvements
-
-- Web UI  
-- Saving outputs to database  
-- Analytics and category tagging  
-- Social media API integrations  
+## License
+For personal and educational use.
